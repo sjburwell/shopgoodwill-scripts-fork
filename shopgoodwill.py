@@ -244,8 +244,11 @@ class Shopgoodwill:
 
         self.shopgoodwill_session.hooks["response"] = self.shopgoodwill_err_hook
 
+        # SGW 403s login requests that don't come from its own web app
         res_json = self.shopgoodwill_session.post(
-            Shopgoodwill.API_ROOT + "/SignIn/Login", json=login_params
+            Shopgoodwill.API_ROOT + "/SignIn/Login",
+            json=login_params,
+            headers={"Origin": "https://shopgoodwill.com"},
         ).json()
 
         if res_json["message"] == Shopgoodwill.INVALID_AUTH_MESSAGE:
